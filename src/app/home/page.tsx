@@ -2,15 +2,12 @@
 
 import Image from "next/image";
 import LayoutWrapper from "@/components/LayoutWrapper";
-import ProductCard from "@/components/ProductCard";
 import Footer from "@/components/Footer";
-import { useProducts } from "@/lib/hooks/useProducts";
 import ProductSlider from "@/components/ProductSlider";
 import { CategoryCard } from "@/components/CategoryCard";
 import { JournalCard } from "@/components/JournalCard";
 
 export default function HomePage() {
-  const { products: newArrivals2, loading } = useProducts();
 
   const newArrivals = [
     {
@@ -110,6 +107,7 @@ export default function HomePage() {
       image: "/images/trend1.png",
       badges: ["Trending"],
       colors: ["#D6D3CC", "#56729B"],
+      rating: 4.5,
     },
     {
       id: 2,
@@ -120,6 +118,7 @@ export default function HomePage() {
       image: "/images/trend2.png",
       badges: ["Trending"],
       colors: ["#2A2A26", "#8F8F84", "#DDA89C"],
+      rating: 4.6,
     },
     {
       id: 3,
@@ -130,6 +129,7 @@ export default function HomePage() {
       image: "/images/trend3.png",
       badges: ["Trending"],
       colors: ["#2A2A26", "#8F8F84", "#DDA89C"],
+      rating: 4.4,
     },
     {
       id: 4,
@@ -140,6 +140,7 @@ export default function HomePage() {
       image: "/images/trend4.png",
       badges: ["New", "Trending"],
       colors: ["#F1EEE5", "#1D1D1D"],
+      rating: 4.8,
     },
   ];
 
@@ -222,20 +223,9 @@ export default function HomePage() {
             </button>
           </div>
         </div>
-        {loading ? (
-          <div className="flex overflow-x-auto border-t border-neutral-300 md:grid md:grid-cols-4">
-            {[...Array(4)].map((_, i) => (
-              <div
-                key={i}
-                className="aspect-[4/5] bg-[#f3f0ea] animate-pulse"
-              />
-            ))}
-          </div>
-        ) : (
-          <div className=" ">
-            <ProductSlider products={newArrivals} />
-          </div>
-        )}
+        <div className=" ">
+          <ProductSlider products={newArrivals} />
+        </div>
       </section>
 
       <section className="grid border-b border-neutral-300 bg-[#f3f0ea] lg:grid-cols-2">

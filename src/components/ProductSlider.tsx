@@ -22,7 +22,7 @@ export interface Product {
   badges?: string[];
   colors?: string[];
 
-  rating?: number;
+  rating: number;
   brand?: string;
   discountPercentage?: number;
 }
